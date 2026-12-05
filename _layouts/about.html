@@ -4,48 +4,65 @@ layout: default
 
 <!-- about.html -->
       <div class="post">
-        <header class="post-header">
-          <h1 class="post-title">
-            {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
-          </h1>
-          <p class="desc">{{ page.subtitle }}</p>
-        </header>
-
-        <article>
-          {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-            {%- if page.profile.image %}
-              {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
-
-              {% if page.profile.image_circular %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-              {% else %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-              {% endif %}
-
+        <header class="post-header about-header">
+          {%- if page.profile and page.profile.image %}
+            {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
+            {% if page.profile.image_circular %}
+              {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
+            {% else %}
+              {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
+            {% endif %}
+            <div class="about-photo">
               {% include figure.html
               path=profile_image_path
               class=profile_image_class
               alt=page.profile.image
               cache_bust=true -%}
-            {% endif -%}
-            {%- if page.profile.more_info %}
-            <div class="more-info">
-              {{ page.profile.more_info }}
             </div>
+          {%- endif %}
+          <div class="about-title">
+            <h1 class="post-title">
+              {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
+            </h1>
+            <p class="desc">{{ page.subtitle }}</p>
+            {%- if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
             {%- endif %}
           </div>
-          {%- endif %}
+        </header>
 
-          <div class="clearfix">
-            {{ content }}
+        <article>
+          <div class="row">
+            <div class="{% if page.news and site.announcements.enabled %}col-md-8{% else %}col-12{% endif %}">
+              {{ content }}
+            </div>
+
+            <!-- News sidebar -->
+            {% if page.news and site.announcements.enabled -%}
+            <aside class="col-md-4 news-sidebar">
+              <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">news</a></h2>
+              {%- assign news = site.news | reverse -%}
+              {%- if news.size > 0 %}
+              <ul class="news-list">
+                {%- for item in news limit: site.announcements.limit %}
+                <li>
+                  <span class="news-date">{{ item.date | date: "%b %Y" }}</span>
+                  <span class="news-text">
+                    {% if item.inline -%}
+                      {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                    {%- else -%}
+                      <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                    {%- endif %}
+                  </span>
+                </li>
+                {%- endfor %}
+              </ul>
+              {%- else %}
+              <p>No news so far...</p>
+              {%- endif %}
+            </aside>
+            {%- endif %}
           </div>
-
-          <!-- News -->
-          {% if page.news and site.announcements.enabled -%}
-            <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">news</a></h2>
-            {%- include news.html limit=true %}
-          {%- endif %}
 
           <!-- Latest posts -->
           {% if page.latest_posts -%}

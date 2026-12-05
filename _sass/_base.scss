@@ -1191,3 +1191,93 @@ nav[data-toggle="toc"] {
     padding-top: 0.5rem;
   }
 }
+
+// About page: photo in header, news sidebar beside intro
+
+.about-page .container.mt-5 {
+  max-width: 1040px;
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  .about-photo {
+    flex: 0 0 130px;
+
+    figure {
+      margin: 0;
+    }
+  }
+
+  .about-title {
+    flex: 1;
+
+    .desc {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.about-page article > .row {
+  margin-bottom: 2rem;
+}
+
+.news-sidebar {
+  h2 {
+    margin-top: 0;
+  }
+
+  .news-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    scrollbar-width: thin;
+    // fade at the bottom hints that the list scrolls
+    -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+    mask-image: linear-gradient(to bottom, #000 85%, transparent);
+    padding-bottom: 2rem;
+
+    a em,
+    a span {
+      color: inherit;
+    }
+
+    li {
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .news-date {
+      display: block;
+      font-weight: 600;
+      color: var(--global-theme-color);
+      font-size: 0.8rem;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .news-sidebar {
+    border-left: 1px solid var(--global-divider-color);
+    padding-left: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .news-sidebar {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .about-header .about-photo {
+    flex-basis: 90px;
+  }
+}
